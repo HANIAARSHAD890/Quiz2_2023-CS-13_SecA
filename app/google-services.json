@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "502102613214",
+    "firebase_url": "https://sharekro-60f57-default-rtdb.firebaseio.com",
+    "project_id": "sharekro-60f57",
+    "storage_bucket": "sharekro-60f57.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:502102613214:android:83a170608d2913657e764f",
+        "android_client_info": {
+          "package_name": "com.example.quizmay"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "502102613214-3u712lpmoleeqiqbqerktatreel1m2vg.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfakX-D9jwZPsrRuALqfCfg56tStFCpsM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "502102613214-3u712lpmoleeqiqbqerktatreel1m2vg.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "502102613214-pqcoiiqkb16mferjs0e8hk7089763pmc.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.sharekro"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
