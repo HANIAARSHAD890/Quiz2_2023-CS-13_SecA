@@ -1,7 +1,9 @@
 package com.example.quizmay
 
-import android.telecom.Call
-import androidx.room.Query
+
+import retrofit2.Call
+import retrofit2.http.GET
+import retrofit2.http.Query
 
 interface ApiService {
 
@@ -9,7 +11,7 @@ interface ApiService {
     fun getTopHeadlines(
         @Query("category") category: String = "general",
         @Query("lang") lang: String = "en",
-        @Query("country") country: String,
+        @Query("country") country: String?,
         @Query("max") max: Int = 10,
         @Query("apikey") apiKey: String
     ): Call<NewsResponse>

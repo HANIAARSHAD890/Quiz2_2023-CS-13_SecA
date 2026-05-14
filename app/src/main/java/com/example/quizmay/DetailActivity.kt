@@ -6,17 +6,13 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.bumptech.glide.Glide
-
 
 class DetailActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detail)
 
@@ -28,13 +24,20 @@ class DetailActivity : AppCompatActivity() {
         val textDate = findViewById<TextView>(R.id.textDetailDate)
         val btnRead = findViewById<Button>(R.id.btnReadArticle)
 
-        val news = intent.getSerializableExtra("news") as NewsModel
+        // SAFE CAST: Using 'as?' to prevent crash if data is missing or corrupted
+        val news = intent.getSerializableExtra("news") as? NewsModel
 
-        textTitle.text = news.title
-        textDescription.text = news.description
-        textContent.text = news.content
-        textSource.text = news.source.name
-        textDate.text = news.publishedAt
+        if (news == null) {
+            Toast.makeText(this, "Error: News details not found", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+
+        textTitle.text = news.title ?: "No Title"
+        textDescription.text = news.description ?: ""
+        textContent.text = news.content ?: ""
+        textSource.text = "Source: ${news.source?.name ?: "Unknown"}"
+        textDate.text = news.publishedAt ?: ""
 
         Glide.with(this)
             .load(news.image)
@@ -43,10 +46,13 @@ class DetailActivity : AppCompatActivity() {
             .into(imageNews)
 
         btnRead.setOnClickListener {
-
-            val intent = Intent(Intent.ACTION_VIEW)
-            intent.data = Uri.parse(news.url)
-            startActivity(intent)
+            if (!news.url.isNullOrEmpty()) {
+                val intent = Intent(Intent.ACTION_VIEW)
+                intent.data = Uri.parse(news.url)
+                startActivity(intent)
+            } else {
+                Toast.makeText(this, "Link not available", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
